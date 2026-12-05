@@ -39,27 +39,25 @@ namespace io{
 
     /// @brief set up the limit switches.
     void setupLimits(){
-        pinMode(DI_DEC_LIM_LO, INPUT_PULLUP);
+        pinMode(DI_DEC_LIM_LO, INPUT); // Set to INPUT because sensor failure
         pinMode(DI_DEC_LIM_HI, INPUT_PULLUP);
         pinMode(DI_RA_LIM_IDX, INPUT_PULLUP);
-        // attachInterrupt(digitalPinToInterrupt(DI_DEC_LIM_LO), decLimLoISR, LOW);
-        // attachInterrupt(digitalPinToInterrupt(DI_DEC_LIM_HI), decLimHiISR, LOW);
     }
 
     /// @brief stop the declination motor if a limit switch is triggered.
     /// @param dec the declination stepper motor.
     void limitStop(Stepper& dec){
         if(digitalRead(DI_DEC_LIM_LO) && dec.getDirection() == DREVERSE){
-            //dec.stop();
+            dec.stop();
             // g_decLimLo = false;
             //Serial.println("DEC LOW LIM STOP");
-            //tone(PWM_BZR,NOTE_A6,BEEP_TIME_SHORT);
+            tone(PWM_BZR,NOTE_A6,BEEP_TIME_SHORT);
         }
         if(digitalRead(DI_DEC_LIM_HI) && dec.getDirection() == DFORWARD){
-            //dec.stop();
+            dec.stop();
             // g_decLimHi = false;
             //Serial.println("DEC HI LIM STOP");
-            //tone(PWM_BZR,NOTE_D6,BEEP_TIME_SHORT);
+            tone(PWM_BZR,NOTE_D6,BEEP_TIME_SHORT);
         }
 
     }

@@ -251,18 +251,19 @@ void loop() {
         if(!hhc.getBtnDecPlus() && (dispMode == COORDS || dispMode == SYNC)){
             //  if (ctrl::getHoming()) decStp.run(REVERSE, decStp.getMaxFrequency());
             decStp.run(REVERSE, slewRateHzDEC); 
-            DECstepping = 1; 
+            //DECstepping = 1; 
         }
         else if(!hhc.getBtnDecMinus() && (dispMode == COORDS || dispMode == SYNC)){
             //if (ctrl::getHoming()) decStp.run(FORWARD, decStp.getMaxFrequency());
             decStp.run(FORWARD, slewRateHzDEC);
-            DECstepping = 1; 
+            //DECstepping = 1; 
         }
-        else if (!ctrl::getHoming()){
+        //else if (ctrl::getHoming()){
+            //decStp.stop();
+            //DECstepping = 0; }
+        else {
             decStp.stop();
-            DECstepping = 0;
-        } else {
-            DECstepping = 0;
+            //DECstepping = 0;
         }
         // END Manual move button press code
     }
@@ -282,13 +283,12 @@ void loop() {
    
     // Messaging to the Serial Monitor
 
-    /*
     static unsigned long currentMillis;
     //static unsigned long prevMillis = 0;
     currentMillis = millis();
     
     if(currentMillis - prevMillis >= 1000){
-
+        /*
         String message = "RA Pulse:" +
                 String(EncRA.getStepCount()) +
                 " RA Edge: " +
@@ -311,12 +311,13 @@ void loop() {
                 " DEC Deg: " +
                 String(EncDEC.getDegrees() ) +
                 "\n";
-
+        */
+        String message = "isHome: " + String(ctrl::getHoming()) + 
+             ", DEC minus button: " + String(!hhc.getBtnDecMinus()) + "\n";
         Serial.print(message);
         prevMillis = currentMillis;
     }
-    */
-
+    
     ctrl::homeStop(raStp,decStp);
     // // // // // // // // // SAFTEY LIMITS // // // // // // // // // // // //
     // ctrl::horizonStop(pos::currentLocation, raStp, decStp, ctrl::ctrlMode);
